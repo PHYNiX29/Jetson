@@ -1,0 +1,35 @@
+# Output recordings (can be large)
+output/
+*.mp4
+*.avi
+
+# Downloaded model weights (large binary files)
+models/*.caffemodel
+
+# Logs
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Docker build cache
+.dockerignore

@@ -1,0 +1,34 @@
+# ============================================================
+# requirements.txt — Jetson Nano JetPack 4.6.x / Python 3.6-3.8
+# All versions tested on ARM64 aarch64 with CUDA 10.2
+# DO NOT upgrade without testing on Nano hardware
+# ============================================================
+
+# Core numeric — use pre-built wheels available on Nano
+numpy==1.19.5
+
+# Image processing (OpenCV pre-installed in l4t-ml, this is a safety fallback)
+# opencv-python is NOT listed because Jetson needs the CUDA-compiled OpenCV
+# from the L4T base image. Listing it would overwrite the CUDA build.
+
+# Logging / configuration
+PyYAML==5.4.1
+
+# Progress bars and utilities
+tqdm==4.64.1
+
+# Date/time handling
+python-dateutil==2.8.2
+
+# Lightweight HTTP requests (for optional webhook alerts)
+requests==2.27.1
+urllib3==1.26.9
+
+# System monitoring
+psutil==5.9.4
+
+# Video file validation
+imageio==2.19.5
+
+# Pillow - image manipulation
+Pillow==9.1.1

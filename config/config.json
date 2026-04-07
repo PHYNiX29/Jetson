@@ -1,0 +1,77 @@
+{
+    "_comment": "Surveillance System Configuration — Jetson Nano Production",
+
+    "system": {
+        "name": "JetsonNano-Surveillance",
+        "version": "1.0.0",
+        "log_level": "INFO",
+        "log_file": "/app/logs/surveillance.log"
+    },
+
+    "detector": {
+        "model": "mobilenet_ssd",
+        "prototxt": "/app/models/MobileNetSSD_deploy.prototxt",
+        "caffemodel": "/app/models/MobileNetSSD_deploy.caffemodel",
+        "confidence_threshold": 0.45,
+        "nms_threshold": 0.4,
+        "target_person_class_id": 15,
+        "use_cuda": true,
+        "input_size": [300, 300],
+        "mean_subtraction": [127.5, 127.5, 127.5],
+        "scale_factor": 0.007843
+    },
+
+    "feeds": [
+        {
+            "id": "cam1",
+            "label": "Camera 1",
+            "source": "/app/videos/cam1.mp4",
+            "source_type": "file",
+            "enabled": true,
+            "loop": true,
+            "color_bgr": [0, 255, 0]
+        },
+        {
+            "id": "cam2",
+            "label": "Camera 2",
+            "source": "/app/videos/cam2.mp4",
+            "source_type": "file",
+            "enabled": true,
+            "loop": true,
+            "color_bgr": [255, 165, 0]
+        }
+    ],
+
+    "output": {
+        "path": "/app/output/surveillance_output.mp4",
+        "width": 1280,
+        "height": 720,
+        "fps": 15,
+        "fourcc": "mp4v",
+        "tile_layout": "auto",
+        "blank_frame_on_no_detection": true,
+        "blank_frame_color_bgr": [20, 20, 20],
+        "font_color_bgr": [200, 200, 200],
+        "show_detection_boxes": true,
+        "show_confidence_scores": true,
+        "show_feed_labels": true,
+        "show_timestamp": true
+    },
+
+    "performance": {
+        "skip_frames": 2,
+        "detection_interval_frames": 3,
+        "resize_for_detection_width": 300,
+        "resize_for_detection_height": 300,
+        "max_fps_cap": 30
+    },
+
+    "usb_camera_fallback": {
+        "_comment": "For future live camera mode — set source_type to 'usb_camera'",
+        "device_prefix": "/dev/video",
+        "default_width": 1280,
+        "default_height": 720,
+        "default_fps": 30,
+        "gstreamer_pipeline": false
+    }
+}
